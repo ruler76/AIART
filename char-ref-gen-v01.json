@@ -1,0 +1,2131 @@
+{
+  "id": "5c523506-ce9f-4117-b66c-f6b5b32e53cb",
+  "revision": 0,
+  "last_node_id": 134,
+  "last_link_id": 241,
+  "nodes": [
+    {
+      "id": 61,
+      "type": "VAELoader",
+      "pos": [
+        2035.6199605261286,
+        517.6851517065206
+      ],
+      "size": [
+        213.12557067871094,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            103,
+            105,
+            108
+          ]
+        }
+      ],
+      "title": "디코드용 VAE 로드 (인코드X)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "vae_name": true
+          },
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": [
+        "SDXL%20Anime%20VAE%20Dec-only%20B3.safetensors"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 62,
+      "type": "VAEEncode",
+      "pos": [
+        2038.7755188205488,
+        612.7151725493447
+      ],
+      "size": [
+        162.06790161132812,
+        46
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 239
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 103
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50",
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 63,
+      "type": "VAEDecode",
+      "pos": [
+        2349.4231115175776,
+        510.0473098769286
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 104
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 105
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            109,
+            110,
+            127
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 67,
+      "type": "SaveImage",
+      "pos": [
+        2590.8133219099013,
+        657.9850753710589
+      ],
+      "size": [
+        270,
+        270
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 110
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "filename_prefix": true
+          },
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": [
+        "%date:yyyyMMdd%/%date:yyyyMMddhhmm%_ComfyUI"
+      ]
+    },
+    {
+      "id": 93,
+      "type": "Context (rgthree)",
+      "pos": [
+        1428.0646145661137,
+        1234.1503879777433
+      ],
+      "size": [
+        229.2275390625,
+        186
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 206
+        },
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 160
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "CONTEXT",
+          "shape": 3,
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            170
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "shape": 3,
+          "type": "MODEL",
+          "links": []
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "shape": 3,
+          "type": "CLIP",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "VAE",
+          "shape": 3,
+          "type": "VAE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "POSITIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "dir": 4,
+          "name": "NEGATIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "dir": 4,
+          "name": "LATENT",
+          "shape": 3,
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "IMAGE",
+          "shape": 3,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2512112053",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 82,
+      "type": "Text Concatenate",
+      "pos": [
+        744.7298037325821,
+        980.9918643478377
+      ],
+      "size": [
+        270,
+        142
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "shape": 7,
+          "type": "STRING",
+          "link": 146
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "link": 147
+        },
+        {
+          "name": "text_c",
+          "shape": 7,
+          "type": "STRING",
+          "link": 233
+        },
+        {
+          "name": "text_d",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            145,
+            150
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Text Concatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        ", ",
+        "true"
+      ]
+    },
+    {
+      "id": 74,
+      "type": "LoraLoader",
+      "pos": [
+        1427.739746390612,
+        1057.200570605317
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 125
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 123
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            160
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.4.0",
+        "Node name for S&R": "LoraLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "test1226\\best_of_ai_styles_noob-eps-0.5_v2.217-edm2-pass.safetensors",
+        0.4,
+        1
+      ]
+    },
+    {
+      "id": 53,
+      "type": "IPAdapterModelLoader",
+      "pos": [
+        1347.765569324354,
+        521.3799548779624
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IPADAPTER",
+          "type": "IPADAPTER",
+          "links": [
+            92
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_ipadapter_plus",
+        "ver": "9d076a3df0d2763cef5510ec5ab807f6632c39f5",
+        "Node name for S&R": "IPAdapterModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "noobIPAMARK1_mark1.safetensors"
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 52,
+      "type": "CLIPVisionLoader",
+      "pos": [
+        1349.1488151867236,
+        622.5655036234015
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP_VISION",
+          "type": "CLIP_VISION",
+          "links": [
+            91
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.27",
+        "Node name for S&R": "CLIPVisionLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "CLIP-ViT-bigG-14-laion2B-39B-b160k.safetensors"
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 59,
+      "type": "IPAdapterInsightFaceLoader",
+      "pos": [
+        1345.65060980576,
+        727.9879954708298
+      ],
+      "size": [
+        284.866796875,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INSIGHTFACE",
+          "type": "INSIGHTFACE",
+          "links": [
+            96
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_ipadapter_plus",
+        "ver": "2.0.0",
+        "Node name for S&R": "IPAdapterInsightFaceLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "CPU"
+      ]
+    },
+    {
+      "id": 58,
+      "type": "IPAdapterFaceID",
+      "pos": [
+        1679.7138273532776,
+        536.1504119999025
+      ],
+      "size": [
+        270,
+        322
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 172
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "link": 92
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 237
+        },
+        {
+          "name": "image_negative",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "attn_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "clip_vision",
+          "shape": 7,
+          "type": "CLIP_VISION",
+          "link": 91
+        },
+        {
+          "name": "insightface",
+          "shape": 7,
+          "type": "INSIGHTFACE",
+          "link": 96
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            129
+          ]
+        },
+        {
+          "name": "face_image",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_ipadapter_plus",
+        "ver": "2.0.0",
+        "Node name for S&R": "IPAdapterFaceID",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        0.65,
+        1,
+        "linear",
+        "concat",
+        0,
+        1,
+        "K+mean(V) w/ C penalty"
+      ]
+    },
+    {
+      "id": 64,
+      "type": "IterativeLatentUpscale",
+      "pos": [
+        2294.810524720581,
+        511.9322720304778
+      ],
+      "size": [
+        293.5884765625,
+        386
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 106
+        },
+        {
+          "name": "upscaler",
+          "type": "UPSCALER",
+          "link": 107
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            104
+          ]
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "2569e2577266787fcafda232909cc28127eb3501",
+        "Node name for S&R": "IterativeLatentUpscale",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "upscale_factor": true,
+            "steps": true,
+            "temp_prefix": true,
+            "step_mode": true
+          },
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": [
+        1.5,
+        1,
+        "",
+        "simple",
+        8
+      ]
+    },
+    {
+      "id": 66,
+      "type": "PreviewImage",
+      "pos": [
+        2603.0626081788982,
+        507.02622398616114
+      ],
+      "size": [
+        249.62381540736715,
+        438.7170036871448
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 109
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 65,
+      "type": "PixelKSampleUpscalerProvider",
+      "pos": [
+        2039.969194747459,
+        509.6895862024478
+      ],
+      "size": [
+        234.4234375,
+        394
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 173
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 108
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 174
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 175
+        },
+        {
+          "name": "upscale_model_opt",
+          "shape": 7,
+          "type": "UPSCALE_MODEL",
+          "link": null
+        },
+        {
+          "name": "pk_hook_opt",
+          "shape": 7,
+          "type": "PK_HOOK",
+          "link": null
+        },
+        {
+          "name": "scheduler_func_opt",
+          "shape": 7,
+          "type": "SCHEDULER_FUNC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UPSCALER",
+          "type": "UPSCALER",
+          "links": [
+            107
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "2569e2577266787fcafda232909cc28127eb3501",
+        "Node name for S&R": "PixelKSampleUpscalerProvider",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "scale_method": true,
+            "seed": true,
+            "steps": true,
+            "cfg": true,
+            "sampler_name": true,
+            "scheduler": true,
+            "denoise": true,
+            "use_tiled_vae": true,
+            "tile_size": true
+          },
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": [
+        "lanczos",
+        347671199071590,
+        "fixed",
+        10,
+        8,
+        "euler_ancestral",
+        "sgm_uniform",
+        0.2,
+        false,
+        576
+      ]
+    },
+    {
+      "id": 68,
+      "type": "PreviewImage",
+      "pos": [
+        2580.859792892999,
+        1134.8001795399502
+      ],
+      "size": [
+        237.97822145631744,
+        431.7056904877286
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 240
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.4.0",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "KSampler (Efficient) 💬ED",
+      "pos": [
+        2279.546426733198,
+        1139.5895566911165
+      ],
+      "size": [
+        284.73828125,
+        410
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "context",
+          "type": "RGTHREE_CONTEXT",
+          "link": 11
+        },
+        {
+          "name": "positive_opt",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "script",
+          "shape": 7,
+          "type": "SCRIPT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": []
+        },
+        {
+          "name": "OUTPUT_IMAGE",
+          "type": "IMAGE",
+          "links": [
+            239,
+            240,
+            241
+          ]
+        },
+        {
+          "name": "STEPS_INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "efficiency-nodes-ed",
+        "ver": "0.9.3",
+        "Node name for S&R": "KSampler (Efficient) 💬ED",
+        "MaskDetailer mode": false,
+        "(MaskDetailer) drop size": 5,
+        "(MaskDetailer) cycle": 1,
+        "(MaskDetailer) inpaint model enable": false,
+        "(MaskDetailer) noise mask feather": 20,
+        "Use tiled VAE decode": false,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "from context",
+        721281057206015,
+        "randomize",
+        30,
+        6,
+        "euler_ancestral",
+        "sgm_uniform",
+        1,
+        512,
+        true,
+        1216,
+        15,
+        3,
+        "auto"
+      ],
+      "color": "#232",
+      "bgcolor": "#353",
+      "shape": 1
+    },
+    {
+      "id": 9,
+      "type": "Simple Text 💬ED",
+      "pos": [
+        5.258067005974974,
+        1798.1320202782426
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "네거티브",
+      "properties": {
+        "cnr_id": "efficiency-nodes-ed",
+        "ver": "0.9.3",
+        "Node name for S&R": "Simple Text 💬ED",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "bad quality,worst quality,worst detail, oldest, sketch, artist_name, signature, twitter_username, weibo_username, patreon_username,cute,"
+      ],
+      "color": "#e74a4a",
+      "bgcolor": "#d33636",
+      "shape": 1
+    },
+    {
+      "id": 126,
+      "type": "Text Multiline",
+      "pos": [
+        6.930529149069335,
+        1462.275769681613
+      ],
+      "size": [
+        370.3261699710031,
+        290.635885526945
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            232
+          ]
+        }
+      ],
+      "title": "순차 적용 프롬포트",
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 69,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        -476.9405009312824,
+        952.4633992061716
+      ],
+      "size": [
+        441.70697021484375,
+        762.0165405273438
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 127
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 241
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "baf11d117381567c3df507149eba90592816eddf",
+        "comparer_mode": "Slide",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.0.1"
+        }
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_zgilu_00045_.png&type=temp&subfolder=&rand=0.9689150644384209"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_zgilu_00046_.png&type=temp&subfolder=&rand=0.7682764597287283"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Context (rgthree)",
+      "pos": [
+        2011.189754656334,
+        1118.6377513143875
+      ],
+      "size": [
+        229.2275390625,
+        186
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 204
+        },
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 129
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "CONTEXT",
+          "shape": 3,
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "shape": 3,
+          "type": "MODEL",
+          "links": [
+            173
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "shape": 3,
+          "type": "CLIP",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "VAE",
+          "shape": 3,
+          "type": "VAE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "POSITIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": [
+            174
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "NEGATIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": [
+            175
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "LATENT",
+          "shape": 3,
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "IMAGE",
+          "shape": 3,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2512112053",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 99,
+      "type": "Context Switch (rgthree)",
+      "pos": [
+        1705.9218924965824,
+        1118.9454766602094
+      ],
+      "size": [
+        286.26650390625,
+        186
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "ctx_01",
+          "type": "RGTHREE_CONTEXT",
+          "link": 170
+        },
+        {
+          "dir": 3,
+          "name": "ctx_02",
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "ctx_03",
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "ctx_04",
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        },
+        {
+          "dir": 3,
+          "name": "ctx_05",
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "CONTEXT",
+          "shape": 3,
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            204
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "shape": 3,
+          "type": "MODEL",
+          "links": [
+            172
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "shape": 3,
+          "type": "CLIP",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "VAE",
+          "shape": 3,
+          "type": "VAE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "POSITIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "dir": 4,
+          "name": "NEGATIVE",
+          "shape": 3,
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "dir": 4,
+          "name": "LATENT",
+          "shape": 3,
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "IMAGE",
+          "shape": 3,
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "dir": 4,
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2512112053",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 86,
+      "type": "ShowText|pysssss",
+      "pos": [
+        789.0494838313188,
+        1183.0499974845632
+      ],
+      "size": [
+        210,
+        456.9166040570999
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 150
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "masterpiece, best quality, newest, general, 1girl,solo,white hair,cat eats"
+      ]
+    },
+    {
+      "id": 124,
+      "type": "Text Load Line From File",
+      "pos": [
+        470.84051919452054,
+        1436.9576513236393
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "multiline_text",
+          "shape": 7,
+          "type": "STRING",
+          "link": 232
+        }
+      ],
+      "outputs": [
+        {
+          "name": "line_text",
+          "type": "STRING",
+          "links": [
+            233
+          ]
+        },
+        {
+          "name": "dictionary",
+          "type": "DICT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-ns",
+        "ver": "3.0.1",
+        "Node name for S&R": "Text Load Line From File",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        "TextBatch",
+        "automatic",
+        0
+      ]
+    },
+    {
+      "id": 84,
+      "type": "Simple Text 💬ED",
+      "pos": [
+        6.994311821776891,
+        951.5048162659501
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            146
+          ]
+        }
+      ],
+      "title": "퀄리티",
+      "properties": {
+        "cnr_id": "efficiency-nodes-ed",
+        "ver": "0.9.3",
+        "Node name for S&R": "Simple Text 💬ED",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "masterpiece, best quality, newest, general,"
+      ],
+      "color": "#233",
+      "bgcolor": "#355",
+      "shape": 1
+    },
+    {
+      "id": 131,
+      "type": "LoadImage",
+      "pos": [
+        1065.2811293453838,
+        535.9311749906591
+      ],
+      "size": [
+        270,
+        314.00000000000006
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            237
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.4.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "850bb09259238a52563a998c8a5169566c1732092610cae2bc726ef7d22d9130.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Efficient Loader 💬ED",
+      "pos": [
+        1069.4464803618655,
+        1050.0456744578562
+      ],
+      "size": [
+        325,
+        462
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "context_opt",
+          "shape": 7,
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        },
+        {
+          "name": "lora_stack",
+          "shape": 7,
+          "type": "LORA_STACK",
+          "link": null
+        },
+        {
+          "name": "cnet_stack",
+          "shape": 7,
+          "type": "CONTROL_NET_STACK",
+          "link": null
+        },
+        {
+          "name": "pixels",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "shape": 7,
+          "type": "STRING",
+          "link": 145
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "STRING",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            206
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            125
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": []
+        },
+        {
+          "name": "LATENT",
+          "shape": 6,
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            123
+          ]
+        },
+        {
+          "name": "DEPENDENCIES",
+          "type": "DEPENDENCIES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "efficiency-nodes-ed",
+        "ver": "0.9.3",
+        "Node name for S&R": "Efficient Loader 💬ED",
+        "Use Latent Rebatch": true,
+        "Token normalization": "none",
+        "Weight interpretation": "comfy",
+        "Use tiled VAE encode": false,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "indexed_v1.safetensors",
+        "SDXL%20Anime%20VAE%20Dec-only%20B3.safetensors",
+        -2,
+        "✍️ Txt2Img",
+        1,
+        -1,
+        null,
+        6,
+        "euler_ancestral",
+        "sgm_uniform",
+        832,
+        1216
+      ],
+      "color": "#223",
+      "bgcolor": "#335",
+      "shape": 1
+    },
+    {
+      "id": 134,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        788.1707760558285,
+        559.8348506704691
+      ],
+      "size": [
+        236.74765625,
+        106
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "",
+        "showNav": true,
+        "showAllGraphs": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "Simple Text 💬ED",
+      "pos": [
+        6.284769731069492,
+        1210.5232055887393
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            147
+          ]
+        }
+      ],
+      "title": "프롬포트",
+      "properties": {
+        "cnr_id": "efficiency-nodes-ed",
+        "ver": "0.9.3",
+        "Node name for S&R": "Simple Text 💬ED",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "1girl,solo,white hair,cat eats,tareme,"
+      ],
+      "color": "#233",
+      "bgcolor": "#355",
+      "shape": 1
+    }
+  ],
+  "links": [
+    [
+      9,
+      9,
+      0,
+      2,
+      6,
+      "STRING"
+    ],
+    [
+      11,
+      4,
+      0,
+      11,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      91,
+      52,
+      0,
+      58,
+      5,
+      "CLIP_VISION"
+    ],
+    [
+      92,
+      53,
+      0,
+      58,
+      1,
+      "IPADAPTER"
+    ],
+    [
+      96,
+      59,
+      0,
+      58,
+      6,
+      "INSIGHTFACE"
+    ],
+    [
+      103,
+      61,
+      0,
+      62,
+      1,
+      "VAE"
+    ],
+    [
+      104,
+      64,
+      0,
+      63,
+      0,
+      "LATENT"
+    ],
+    [
+      105,
+      61,
+      0,
+      63,
+      1,
+      "VAE"
+    ],
+    [
+      106,
+      62,
+      0,
+      64,
+      0,
+      "LATENT"
+    ],
+    [
+      107,
+      65,
+      0,
+      64,
+      1,
+      "UPSCALER"
+    ],
+    [
+      108,
+      61,
+      0,
+      65,
+      1,
+      "VAE"
+    ],
+    [
+      109,
+      63,
+      0,
+      66,
+      0,
+      "IMAGE"
+    ],
+    [
+      110,
+      63,
+      0,
+      67,
+      0,
+      "IMAGE"
+    ],
+    [
+      123,
+      2,
+      6,
+      74,
+      1,
+      "CLIP"
+    ],
+    [
+      125,
+      2,
+      1,
+      74,
+      0,
+      "MODEL"
+    ],
+    [
+      127,
+      63,
+      0,
+      69,
+      0,
+      "IMAGE"
+    ],
+    [
+      129,
+      58,
+      0,
+      4,
+      1,
+      "MODEL"
+    ],
+    [
+      145,
+      82,
+      0,
+      2,
+      5,
+      "STRING"
+    ],
+    [
+      146,
+      84,
+      0,
+      82,
+      0,
+      "STRING"
+    ],
+    [
+      147,
+      8,
+      0,
+      82,
+      1,
+      "STRING"
+    ],
+    [
+      150,
+      82,
+      0,
+      86,
+      0,
+      "STRING"
+    ],
+    [
+      160,
+      74,
+      0,
+      93,
+      1,
+      "MODEL"
+    ],
+    [
+      170,
+      93,
+      0,
+      99,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      172,
+      99,
+      1,
+      58,
+      0,
+      "MODEL"
+    ],
+    [
+      173,
+      4,
+      1,
+      65,
+      0,
+      "MODEL"
+    ],
+    [
+      174,
+      4,
+      4,
+      65,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      175,
+      4,
+      5,
+      65,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      204,
+      99,
+      0,
+      4,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      206,
+      2,
+      0,
+      93,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      232,
+      126,
+      0,
+      124,
+      0,
+      "STRING"
+    ],
+    [
+      233,
+      124,
+      0,
+      82,
+      2,
+      "STRING"
+    ],
+    [
+      237,
+      131,
+      0,
+      58,
+      2,
+      "IMAGE"
+    ],
+    [
+      239,
+      11,
+      1,
+      62,
+      0,
+      "IMAGE"
+    ],
+    [
+      240,
+      11,
+      1,
+      68,
+      0,
+      "IMAGE"
+    ],
+    [
+      241,
+      11,
+      1,
+      69,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "업스케일-1",
+      "bounding": [
+        2020.407954422024,
+        442.69750861305664,
+        847.3075644505498,
+        528.3620511756978
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "IPA-1",
+      "bounding": [
+        1052.7445835903852,
+        441.14365190237385,
+        927.3765697763579,
+        485.9834800351849
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "그림체",
+      "bounding": [
+        1049.7637603703604,
+        969.0071908976262,
+        825.4650000000001,
+        592.435
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.1740617900000017,
+      "offset": [
+        290.7966084016739,
+        -563.2880252659843
+      ]
+    },
+    "workflowRendererVersion": "LG",
+    "groupNodes": {},
+    "frontendVersion": "1.33.13",
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
